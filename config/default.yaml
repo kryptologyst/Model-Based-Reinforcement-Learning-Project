@@ -1,0 +1,55 @@
+# Model-Based Reinforcement Learning Configuration
+# This file contains default hyperparameters and settings for the MBRL project
+
+# Environment settings
+environment:
+  name: "CartPole-v1"
+  max_episode_steps: 500
+  render_mode: null  # Set to "human" for visualization
+  
+# Model settings
+model:
+  state_dim: 4
+  action_dim: 1
+  hidden_dim: 128
+  num_layers: 3
+  dropout: 0.1
+  
+# Training settings
+training:
+  num_real_episodes: 1000
+  num_model_epochs: 100
+  batch_size: 256
+  learning_rate: 1e-3
+  buffer_size: 10000
+  
+# Planning settings
+planning:
+  horizon: 10
+  num_rollouts: 100
+  temperature: 1.0
+  
+# Logging and visualization
+logging:
+  log_dir: "logs"
+  tensorboard: true
+  wandb: false
+  wandb_project: "mbrl-project"
+  
+# Checkpoint settings
+checkpoints:
+  save_dir: "checkpoints"
+  save_frequency: 100
+  max_checkpoints: 5
+  
+# Advanced algorithms
+algorithms:
+  use_ppo: true
+  use_sac: false
+  use_td3: false
+  use_rainbow_dqn: false
+  
+# UI settings
+ui:
+  streamlit_port: 8501
+  enable_jupyter_widgets: true
